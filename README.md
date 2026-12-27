@@ -4,10 +4,13 @@ Experimental, community-maintained compatibility patches for running an existing
 FramePack installation on older NVIDIA GPUs, especially the GTX 1660 SUPER (6 GB).
 Started by NovaNite technologies after diagnosing a real Windows / Stability Matrix setup.
 
-**Status: experimental.** Sampling completed on the reference GPU, and a separate
-synthetic MP4 export returned successfully. A complete image-to-video run with
-both fixes installed has not yet been confirmed. This is not official FramePack
-support, a performance optimization guarantee, or a claim that all 6 GB GPUs work.
+**Status: experimental — successful reference-device video generation reported.**
+On 2026-12-27, the operator reported a playable MP4 with visible motion on the
+GTX 1660 SUPER (6 GB) after both manual fixes were installed. A separate synthetic
+export/decode check recovered all 30 frames. See the [validation report](docs/validation-report.md)
+for the evidence and its limits. The packaged patch manager has not yet been
+validated on Windows. This is not official FramePack support, a performance
+optimization guarantee, or a claim that all 6 GB GPUs work.
 
 ## What this fixes
 

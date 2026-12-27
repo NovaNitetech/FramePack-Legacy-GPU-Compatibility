@@ -71,6 +71,28 @@ If this fails, resolve the dependency separately for your installed environment
 before applying the export patch. Do not blindly upgrade Torch or torchvision
 to address a removed API.
 
+### Old export error after editing the source
+
+If the traceback shows the new `import av` line but still mentions
+`torchvision.io.write_video`, the running interpreter may be using the old
+imported function. This was observed on the reference setup. Completely stop
+FramePack and its Python process before changing source files, then use a fresh
+interpreter to confirm the imported function and test export before restarting
+a long generation.
+
+From the FramePack package directory, using its virtual-environment Python:
+
+```powershell
+.\venv\Scripts\python.exe -c "import inspect; from diffusers_helper.utils import save_bcthw_as_mp4; print(inspect.getsource(save_bcthw_as_mp4))"
+```
+
+The displayed implementation should contain the PyAV/libx264 path and no
+`torchvision.io.write_video` call. Use the repository's `verify_export.py`
+as described in the README to exercise the actual export/decode path.
+Do not start a long GPU run until the export check passes. A fresh interpreter
+and successful synthetic decode were followed by a reported successful
+short video export and playback on the reference GPU.
+
 ## References
 
 - [Upstream FramePack](https://github.com/lllyasviel/FramePack)
