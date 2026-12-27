@@ -1,0 +1,22 @@
+--- a/diffusers_helper/utils.py
++++ b/diffusers_helper/utils.py
+@@ -279 +279,18 @@
+-    torchvision.io.write_video(output_filename, x, fps=fps, video_codec='libx264', options={'crf': str(int(crf))})
++    import av
++
++    frames = x.detach().cpu().contiguous().numpy()
++
++    with av.open(str(output_filename), mode="w") as container:
++        stream = container.add_stream("libx264", rate=int(fps))
++        stream.width = frames.shape[2]
++        stream.height = frames.shape[1]
++        stream.pix_fmt = "yuv420p"
++        stream.options = {"crf": str(int(crf))}
++
++        for image in frames:
++            frame = av.VideoFrame.from_ndarray(image, format="rgb24")
++            for packet in stream.encode(frame):
++                container.mux(packet)
++
++        for packet in stream.encode():
++            container.mux(packet)

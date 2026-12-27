@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# FramePack local assets and backups
+*.bak
+*.mp4
+*.safetensors
+hf_download/
